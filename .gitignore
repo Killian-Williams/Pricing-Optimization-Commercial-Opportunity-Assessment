@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Data and databases
+data/
+*.duckdb
+*.duckdb.wal
+*.xlsx
+
+# Generated files
+outputs/
+work/
+
+# Development environment
+.vscode/
+*.session.sql
+*.log
+.ipynb_checkpoints/
