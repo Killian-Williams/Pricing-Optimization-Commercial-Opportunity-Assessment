@@ -1,0 +1,16 @@
+{
+  "sku": "85099B",
+  "period": "2011-06 to 2011-10",
+  "bands": {
+    "1-99": {
+      "purchases": 591,
+      "below": 8
+    },
+    "100+": {
+      "purchases": 87,
+      "below": 12
+    }
+  },
+  "accounts_below": 8,
+  "gap_gbp": "143.00"
+}

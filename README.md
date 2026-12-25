@@ -1,33 +1,43 @@
-# Which retail accounts deserve a pricing review?
+# Which wholesale accounts should Sales review first?
 
-**Online Retail II · UK wholesale pricing · SQL, DuckDB and Python**
+A sales manager has time to investigate five accounts a month. The largest customers bring in the most revenue, but their discounts may be part of a negotiated volume deal. How can Sales spot pricing errors without putting those relationships at risk?
 
-A sales manager has time to investigate only a few accounts each month. Should the team start with the biggest customers, the deepest discounts, or purchases below a comparable peer price?
+**Start with recurring price differences on comparable orders.** In five historical review cycles, this approach identified **£599.65 of £727.77** in measurable next-month price gaps (82.4%). At the same workload, it found **£50.60 more** than ranking by the largest discount.
 
-**Recommendation — test five reviews per month before changing prices.** Across five historical cycles, that smaller queue identified £599.65 of the £727.77 measurable next-month gap (82.4%). Expanding to ten available slots added £19.22 across 10 additional reviews. The commercial case depends on how much survives contract checks, review costs and customer response.
+![Four ranking strategies at five reviews per month. Pricing exceptions identified £599.65 and largest discounts identified £549.05.](docs/figures/strategies.svg)
 
-[Read the commercial assessment and pilot plan](docs/COMMERCIAL_REVIEW.md) · [Inspect the aggregate results](evidence/) · [Review the backtest design](docs/BACKTESTING.md)
+A price gap measures how far a purchase fell below the median price paid by comparable buyers, multiplied by units sold. Some differences may be intentional. The backtest measures what Sales could investigate. It cannot tell us how much profit a price change would earn.
 
-## What the baseline showed
+## A product decision for the Red Retrospot Jumbo Bag
 
-| Selection rule | Reviews used | Next-month gap identified |
-|---|---:|---:|
-| Pricing exceptions | 35 | £618.87 |
-| Largest discounts, full capacity | 50 | £618.87 |
-| Largest discounts, equal workload | 35 | £618.87 |
+Suppose a buyer orders 120 bags. A lower unit price than a ten-bag order might be exactly what the volume agreement promises. For this product, the analysis compares that order with **orders of at least 100 bags from other UK buyers** in the previous 56 days. It requires ten invoices from at least three other buyers and sets aside signs of a broader price change.
 
-Pricing identified **85.0%** of the measurable gap with **30% fewer reviews** than a filled queue. Discount ranking tied at equal workload. The strongest reason to pilot the pricing rule is that it gives account managers a specific peer comparison to investigate. The study measured discrepancies only. It cannot establish how much additional profit a price change would produce.
+![Bulk purchases fell below the peer price 13.8% of the time, versus 1.4% for smaller orders.](docs/figures/jumbo-bag.svg)
 
-## How the analysis worked
+Of 678 purchases of **SKU 85099B**, 20 fell below the peer price. Those exceptions involved 8 accounts and totaled **£143.00**. Bulk orders accounted for 12 of those 20 exceptions. These figures describe the product during the review months. The strategy chart measures next-month results across all 20 products.
 
-1. Reconcile overlapping annual sheets across more than one million transaction rows. Screen 20 products using history before June 2011 and separate purchases by quantity band.
-2. Compare each purchase with other UK customers buying the same product in the same band over the prior 56 days. Require ten invoices and three peer customers. Set aside possible market repricing.
-3. Select accounts using information available in June through October 2011. Evaluate the following month, compare four selection rules and run 1,000 random draws per cycle plus eleven sensitivity scenarios.
+**Sales should check the bulk pricing agreement first.** If the contract explains the discount, record it and close the case. If the agreed tier differs from the invoiced price, ask the account manager to verify the terms and correct the price list before the next order.
 
-Only 19 of 35 pricing reviews had measurable follow-up. September and October selections accounted for 85.1% of the identified pounds. This concentration makes a yearly projection unreliable.
+## Would more reviews be worth the time?
 
-## Reproduce or revise the report
+The five-review monthly limit retained **96.9%** of the gap found with a ten-review monthly limit. Raising the limit added 10 reviews across five months and uncovered just **£19.22** more, or **£1.92 per additional review**.
 
-[Rebuild the complete SQL and Python pipeline](docs/REPRODUCE.md) with Python 3.12. Download the [UCI source workbook](https://doi.org/10.24432/C5CG6D) locally with `python fetch_data.py`, then run `python reproduce.py` after installing [dependencies](requirements.txt). The build checks the published numbers against a fresh run. Customer records and detailed outputs stay out of Git.
+![At a ten-review monthly limit, pricing used 35 slots and discount ranking used 50. Both identified £618.87.](docs/figures/workload.svg)
 
-To check the two published pages from aggregate data alone, run `python build_review.py --check`. This quick check needs no third-party packages. See the [technical guide](docs/TECHNICAL_GUIDE.md), [tests](tests/) and [refresh instructions](docs/REFRESH.md) for details.
+At the higher limit, pricing and discount ranking each identified **£618.87**. Pricing used 35 slots and discount ranking used 50. When both received exactly 35 reviews, **they tied again**. The case for prioritizing pricing exceptions is strongest when time is tight.
+
+## How to test the recommendation
+
+1. **Pricing** ranks accounts with repeated below-reference purchases first, then prioritizes larger pound gaps. Send Sales up to five cases each month with the product, volume band and benchmark.
+2. **Sales** checks contracts, rebates and promotions before contacting buyers. Track review time and how many cases reveal a genuine error.
+3. **Finance** compares approved changes with unchanged accounts. Expand only if incremental contribution covers review costs and reorder rates and unit sales stay within agreed limits.
+
+Only 19 of the 35 baseline reviews had measurable follow-up. The final two cycles accounted for 85.1% of the identified pounds. The five-slot limit was one of eleven scenarios tested on the same history, so validate it on recent orders before committing resources.
+
+[Commercial assessment and pilot plan](docs/COMMERCIAL_REVIEW.md) · [Backtest design](docs/BACKTESTING.md) · [Aggregate evidence](evidence/)
+
+## Reproduce the analysis
+
+The [SQL](sql/) and [Python](src/) pipeline reconciles more than one million [Online Retail II](https://doi.org/10.24432/C5CG6D) records in DuckDB. It selects accounts from June through October 2011 and evaluates each list against the following month. Customer records stay out of Git.
+
+[Run the full study](docs/REPRODUCE.md) or use `python build_review.py --check` to verify the published pages and charts from the included aggregates. [Refresh instructions](docs/REFRESH.md) explain how to revise the presentation.

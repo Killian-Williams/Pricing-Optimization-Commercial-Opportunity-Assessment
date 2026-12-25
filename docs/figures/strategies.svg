@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc">
+<title id="title">Which accounts should Sales review first?</title>
+<desc id="desc">Five reviews each month across 20 products  ·  25 reviews per strategy. Full bar = £727.77 in next-month gaps. Random selection shows the mean of 1,000 draws.</desc>
+<rect width="100%" height="100%" fill="#f6f9fc" rx="14"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="42" text-anchor="start" font-size="28" font-weight="700" fill="#102f46">Which accounts should Sales review first?</text>
+<text x="32" y="73" text-anchor="start" font-size="19" font-weight="400" fill="#455f73">Five reviews each month across 20 products  ·  25 reviews per strategy</text>
+<text x="32" y="118" text-anchor="start" font-size="16" font-weight="700" fill="#455f73">Selection rule</text>
+<text x="260" y="118" text-anchor="start" font-size="16" font-weight="700" fill="#455f73">Share of all measurable gaps</text>
+<text x="810" y="118" text-anchor="end" font-size="16" font-weight="700" fill="#455f73">Gap found</text>
+<text x="966" y="118" text-anchor="end" font-size="16" font-weight="700" fill="#455f73">Per review</text>
+<text x="32" y="164" text-anchor="start" font-size="20" font-weight="600" fill="#102f46">Pricing exceptions</text>
+<rect x="260" y="146" width="414.00" height="22" rx="3" fill="#e1e9f1"/>
+<rect x="260" y="146" width="341.12" height="22" rx="3" fill="#00776b"/>
+<text x="810" y="164" text-anchor="end" font-size="21" font-weight="700" fill="#00776b">£599.65</text>
+<text x="966" y="164" text-anchor="end" font-size="20" font-weight="600" fill="#102f46">£23.99</text>
+<text x="32" y="224" text-anchor="start" font-size="20" font-weight="600" fill="#102f46">Largest discount</text>
+<rect x="260" y="206" width="414.00" height="22" rx="3" fill="#e1e9f1"/>
+<rect x="260" y="206" width="312.33" height="22" rx="3" fill="#3266aa"/>
+<text x="810" y="224" text-anchor="end" font-size="21" font-weight="700" fill="#3266aa">£549.05</text>
+<text x="966" y="224" text-anchor="end" font-size="20" font-weight="600" fill="#102f46">£21.96</text>
+<text x="32" y="284" text-anchor="start" font-size="20" font-weight="600" fill="#102f46">Highest revenue</text>
+<rect x="260" y="266" width="414.00" height="22" rx="3" fill="#e1e9f1"/>
+<rect x="260" y="266" width="194.16" height="22" rx="3" fill="#af5b12"/>
+<text x="810" y="284" text-anchor="end" font-size="21" font-weight="700" fill="#af5b12">£341.31</text>
+<text x="966" y="284" text-anchor="end" font-size="20" font-weight="600" fill="#102f46">£13.65</text>
+<text x="32" y="344" text-anchor="start" font-size="20" font-weight="600" fill="#102f46">Random average</text>
+<rect x="260" y="326" width="414.00" height="22" rx="3" fill="#e1e9f1"/>
+<rect x="260" y="326" width="3.58" height="22" rx="3" fill="#64798d"/>
+<text x="810" y="344" text-anchor="end" font-size="21" font-weight="700" fill="#64798d">£6.29</text>
+<text x="966" y="344" text-anchor="end" font-size="20" font-weight="600" fill="#102f46">£0.25</text>
+<text x="32" y="408" text-anchor="start" font-size="17" font-weight="400" fill="#455f73">Full bar = £727.77 in next-month gaps. Random selection shows the mean of 1,000 draws.</text>
+</g>
+</svg>

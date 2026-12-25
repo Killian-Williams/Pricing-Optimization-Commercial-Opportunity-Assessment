@@ -1,6 +1,6 @@
 # Refresh the commercial assessment
 
-The [complete pipeline](REPRODUCE.md) produces local reports. The lightweight reporting build uses two aggregate extracts and does not require the workbook.
+The [complete pipeline](REPRODUCE.md) produces local reports. The lightweight reporting build uses two aggregate CSV extracts and one product summary and does not require the workbook.
 
 ## Edit the narrative
 
@@ -15,6 +15,12 @@ git diff
 
 The check compares generated text with the committed pages. Review commercial assumptions after any data change, especially the five-slot pilot, illustrative 25% conversion and three-cycle feasibility period. These are proposed choices.
 
+## Refresh the product example and figures
+
+Run `python product_case.py` after rebuilding the monthly exceptions. It prints only aggregate counts and a combined gap for SKU 85099B. Compare the summary with `evidence/jumbo_bag.json`. Review any change in scope or interpretation before replacing the summary. The full pipeline checks this summary separately. Importing a performance run alone leaves it untouched.
+
+The chart generator in `review_figures.py` reads aggregate values through `build_review.py`. The same build and check commands cover the three SVGs in `docs/figures/`. Commit them alongside the updated pages.
+
 ## Import a verified export
 
 From a local copy with the original analysis available, point the importer at the specific performance directory. Adjust the example path for your machine.
@@ -25,6 +31,6 @@ python build_review.py --run $run
 python build_review.py --run $run --check
 ```
 
-The importer verifies both CSVs against run.json, selects aggregate fields and rebuilds the pages. The hashes in evidence/source.json refer to the full input reports before filtering. The strategy extract retains pooled results for both designs and monthly baseline pricing. The sensitivity extract retains pooled fixed-capacity pricing and discount rows. Monetary fields are GBP.
+The importer verifies both source CSVs against run.json, selects aggregate fields and rebuilds the pages. The hashes in evidence/source.json refer to the full input reports before filtering. The strategy extract retains pooled results for both designs and monthly baseline pricing. The sensitivity extract retains pooled fixed-capacity pricing and discount rows plus revenue and random selection at the five-review limit. Monetary fields are GBP.
 
 The renderer pools pounds before dividing, counts account-month slots and checks the comparison behind the recommendation. A changed ranking result or incompatible monthly totals require review before publication. Update study-specific checks, dates and wording together when extending the study. Read the diff and commit the templates, aggregates and generated pages together.

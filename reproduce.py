@@ -6,6 +6,7 @@ import sys
 import duckdb
 
 import build_review
+from product_case import verify_product
 import evaluate_customers
 import freeze_selections
 import generate_november
@@ -17,6 +18,7 @@ from src.sensitivity import BASE
 
 
 def backtest():
+    verify_product()
     queue = review_queue.run(ROOT, ROOT / "outputs/review_queue")
     BASE.mkdir(parents=True, exist_ok=True)
     with duckdb.connect() as con:
@@ -32,7 +34,7 @@ def backtest():
         # Creation time, snapshot ID and full-report hashes are specific to each run.
         if name != "evidence/source.json" and (ROOT / name).read_text(encoding="utf8") != text:
             raise ValueError(f"{name} differs from the published study. Inspect {report}")
-    print("Both aggregate extracts and both portfolio pages match the published study.")
+    print("Product summary, aggregate extracts, pages and charts match the published study.")
 
 
 if __name__ == "__main__":

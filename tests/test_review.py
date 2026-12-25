@@ -1,4 +1,5 @@
 import unittest
+from xml.etree import ElementTree
 
 from build_review import ROOT, render
 
@@ -14,6 +15,17 @@ class ReviewTests(unittest.TestCase):
             self.assertEqual(body, (ROOT / name).read_text(encoding="utf-8"))
         self.assertIn("£599.65", pages["README.md"])
         self.assertIn("£1.92 per additional review", pages["docs/COMMERCIAL_REVIEW.md"])
+
+    def test_figures(self):
+        pages = render(self.files)
+        figures = [key for key in pages if key.endswith(".svg")]
+        self.assertEqual(len(figures), 3)
+        for key in figures:
+            self.assertIn(key, pages["README.md"])
+            self.assertEqual(ElementTree.fromstring(pages[key]).tag, "{http://www.w3.org/2000/svg}svg")
+        self.assertIn("£341.31", pages["docs/figures/strategies.svg"])
+        self.assertIn("12 of 87", pages["docs/figures/jumbo-bag.svg"])
+        self.assertIn("£17.68", pages["docs/figures/workload.svg"])
 
     def test_bad_monthly_total(self):
         key = "evidence/strategy_comparison.csv"

@@ -8,6 +8,9 @@ from decimal import Decimal as D
 from pathlib import Path
 from string import Template
 
+from product_case import SUMMARY
+from review_figures import charts
+
 ROOT = Path(__file__).resolve().parent
 MONTHS = [f"2011-{i:02}" for i in range(6, 11)]
 FIELDS = "scenario comparison_mode review_month strategy reviews returning measurable persistence_denominator persistent captured_gbp opportunity_gbp".split()
@@ -32,7 +35,8 @@ def extract(run):
                     row["comparison_mode"] == "fixed_capacity" and row["strategy"] == "pricing")
             else:
                 keep = (row["comparison_mode"] == "fixed_capacity" and
-                        row["review_month"] == "All" and row["strategy"] in ("discount", "pricing"))
+                        row["review_month"] == "All" and (row["strategy"] in ("discount", "pricing")
+                        or row["scenario"] == "monthly_review_capacity=5"))
             if keep:
                 out.writerow(row)
         result["evidence/" + name] = buf.getvalue()
@@ -68,7 +72,7 @@ def render(files):
     n, returning, measured, base, persistent, gap, total = pricing
     months = [b["fixed_capacity", m, "pricing"] for m in MONTHS]
     require([sum(col) for col in zip(*months)] == pricing, "Monthly totals disagree")
-    require(len(s) == 22 and s["Baseline", "pricing"] == pricing, "Scenario mismatch")
+    require(len(s) == 24 and s["Baseline", "pricing"] == pricing, "Scenario mismatch")
     discount = b["fixed_capacity", "All", "discount"]
     matched = b["matched_volume", "All", "discount"]
     small = s["monthly_review_capacity=5", "pricing"]
@@ -110,8 +114,20 @@ def render(files):
                   marginal=money(delta/extra), review=money(small[5]/small[0]),
                   quarter=money(small[5]/small[0]/4), comparison="\n".join(comparison),
                   monthly="\n".join(monthly), scenarios="\n".join(scenarios))
-    return {path: Template((ROOT / "templates" / Path(path).name).read_text(encoding="utf-8"))
+    product = json.loads(SUMMARY.read_text(encoding="utf8"))
+    bulk, regular = (product["bands"][k] for k in ("100+", "1-99"))
+    require(product["sku"] == "85099B" and product["period"] == "2011-06 to 2011-10"
+            and bulk["below"] > regular["below"] and product["accounts_below"] >= 5,
+            "Review the product example before publication")
+    values.update(small_discount=money(alt[5]), buyers=product["accounts_below"],
+                  product_gap=money(D(product["gap_gbp"])), bulk_flags=bulk["below"],
+                  purchases=bulk["purchases"] + regular["purchases"],
+                  flagged=bulk["below"] + regular["below"],
+                  bulk_rate=f"{bulk['below']/bulk['purchases']:.1%}",
+                  regular_rate=f"{regular['below']/regular['purchases']:.1%}")
+    pages = {path: Template((ROOT / "templates" / Path(path).name).read_text(encoding="utf-8"))
             .substitute(values) for path in ("README.md", "docs/COMMERCIAL_REVIEW.md")}
+    return {**pages, **charts(s, b, product)}
 
 
 if __name__ == "__main__":

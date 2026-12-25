@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="310" viewBox="0 0 1000 310" role="img" aria-labelledby="title desc">
+<title id="title">How often did the bag sell below its peer price?</title>
+<desc id="desc">Red Retrospot Jumbo Bag  ·  UK purchases from June through October 2011. Scale runs from 0% to 15%. Each sale is compared only with prior purchases in its own size band.</desc>
+<rect width="100%" height="100%" fill="#f6f9fc" rx="14"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="42" text-anchor="start" font-size="28" font-weight="700" fill="#102f46">How often did the bag sell below its peer price?</text>
+<text x="32" y="73" text-anchor="start" font-size="19" font-weight="400" fill="#455f73">Red Retrospot Jumbo Bag  ·  UK purchases from June through October 2011</text>
+<text x="32" y="118" text-anchor="start" font-size="16" font-weight="700" fill="#455f73">Order size</text>
+<text x="260" y="118" text-anchor="start" font-size="16" font-weight="700" fill="#455f73">Below-reference rate</text>
+<text x="810" y="118" text-anchor="end" font-size="16" font-weight="700" fill="#455f73">Rate</text>
+<text x="966" y="118" text-anchor="end" font-size="16" font-weight="700" fill="#455f73">Purchases</text>
+<text x="32" y="164" text-anchor="start" font-size="20" font-weight="600" fill="#102f46">100+ bags</text>
+<rect x="260" y="146" width="414.00" height="22" rx="3" fill="#e1e9f1"/>
+<rect x="260" y="146" width="380.69" height="22" rx="3" fill="#00776b"/>
+<text x="810" y="164" text-anchor="end" font-size="21" font-weight="700" fill="#00776b">13.8%</text>
+<text x="966" y="164" text-anchor="end" font-size="20" font-weight="600" fill="#102f46">12 of 87</text>
+<text x="32" y="224" text-anchor="start" font-size="20" font-weight="600" fill="#102f46">1–99 bags</text>
+<rect x="260" y="206" width="414.00" height="22" rx="3" fill="#e1e9f1"/>
+<rect x="260" y="206" width="37.36" height="22" rx="3" fill="#3266aa"/>
+<text x="810" y="224" text-anchor="end" font-size="21" font-weight="700" fill="#3266aa">1.4%</text>
+<text x="966" y="224" text-anchor="end" font-size="20" font-weight="600" fill="#102f46">8 of 591</text>
+<text x="32" y="288" text-anchor="start" font-size="17" font-weight="400" fill="#455f73">Scale runs from 0% to 15%. Each sale is compared only with prior purchases in its own size band.</text>
+</g>
+</svg>
