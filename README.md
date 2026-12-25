@@ -1,3 +1,9 @@
+# Pricing Analysis
+This project uses the Online Retail II dataset and provides a pricing analysis strategy of a product based on key trends.
+
+Business Problem
+How should an online retail company price a product to increase revenue while maintaining customer demand?
+
 # Which wholesale accounts should Sales review first?
 
 A sales manager has time to investigate five accounts a month. The largest customers bring in the most revenue, but their discounts may be part of a negotiated volume deal. How can Sales spot pricing errors without putting those relationships at risk?
