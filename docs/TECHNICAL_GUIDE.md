@@ -1,17 +1,6 @@
 # Pricing Analysis
 
-[Step 9.12.12](COMMERCIAL_REVIEW.md) interprets the results. The commands below require the original local analysis environment. For the public report, follow the [refresh guide](REFRESH.md).
-To repeat the retrospective analysis for the verified Step 9.12.7 outcomes, run
-
-```powershell
-.\.venv\Scripts\python.exe run_performance.py
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
-
-Read the newest Backtesting_report.pdf under outputs/backtesting/performance.
-See BACKTESTING.md for metric definitions, simulation rules and limitations.
-The backtest reads the fixed baseline ending in a38a705e. It preserves the frozen folders.
-The earlier Step 9.10 workflow below is separate and is unnecessary for this report.
+Follow the [reproduction guide](REPRODUCE.md) for the full build and the [commercial review](COMMERCIAL_REVIEW.md) for the decision. The commands below run individual checks after setup.
 
 ## Run from the project root in PowerShell
 
@@ -28,7 +17,7 @@ Run main.py without flags for the fast read-only checks. Test the code and saved
 ```powershell
 .\.venv\Scripts\python.exe -m unittest -v test_pricing_engine
 .\.venv\Scripts\python.exe -m src.verify
-.\.venv\Scripts\python.exe outputs/segmentation/visualize.py 85123A
+.\.venv\Scripts\python.exe visualize.py 85123A
 ```
 
 ## Read the results
@@ -37,10 +26,8 @@ Run main.py without flags for the fast read-only checks. Test the code and saved
   Positive historical_gap means the actual price was lower. The ratio price_gap_pct is a fraction.
   Preserve blank financials. These are historical comparisons and do not establish recoverable revenue.
 - outputs/audit includes reconciliation, the ranked screen, profile evidence, parity checks and monthly controls.
-  The before file reconstructs the previous SQL grouping. The database already had the corrected row count
-  before the scripts were repaired. Tests, rebuild and regression logs describe the implementation run.
-- outputs/segmentation/band_validation_v3.csv is current. The older CSVs and SQL 05 and 06
-  are historical. The pipeline uses SQL 07 with temporary tables and SQL 08 to verify the exports.
+  The before file reconstructs the previous SQL grouping. SQL 03 corrects same-day splits.
+- outputs/segmentation/band_validation_v3.csv is current. The pipeline uses SQL 07 with temporary tables and SQL 08 to verify the exports.
 - The full workbook contains overlapping annual sheets. Keep all raw rows and prefer the newer
   sheet for repeated invoices only after checking that every removed line has a matching counterpart.
   Aggregate included lines by invoice, product, customer, country and day, retaining the earliest time.
@@ -59,7 +46,7 @@ See outputs/segmentation/segmentation_decisions.csv and band_validation_v3.csv. 
 kept separate even with sparse support. Some bulk bands have no supported calibration purchases.
 The review reflects an analytical choice from this dataset, without commercial approval.
 
-Pricing Review - verified.xlsx, References C17 uses the median difference rounded to six places.
+The repricing check rounds the median difference to six decimal places.
 The prior 56 calendar days exclude the target day and buyer. The most recent 14 days are compared
 with the preceding 42. A missing period retains an otherwise supported benchmark. Price differences
 use 12 decimal places to remove binary floating-point residue. No materiality threshold is assumed.

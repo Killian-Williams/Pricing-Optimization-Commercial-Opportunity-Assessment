@@ -28,6 +28,6 @@ Only 19 of 35 pricing reviews had measurable follow-up. September and October se
 
 ## Reproduce or revise the report
 
-Run `python build_review.py --check` with Python 3.10+ to verify both pages from the included summaries. No third-party packages are needed. Edit the [templates](templates/) and run `python build_review.py` to regenerate them. [Refresh instructions](docs/REFRESH.md) cover the original local run and the limits of the public copy.
+[Rebuild the complete SQL and Python pipeline](docs/REPRODUCE.md) with Python 3.12. Download the [UCI source workbook](https://doi.org/10.24432/C5CG6D) locally with `python fetch_data.py`, then run `python reproduce.py` after installing [dependencies](requirements.txt). The build checks the published numbers against a fresh run. Customer records and detailed outputs stay out of Git.
 
-The [verification SQL](sql/08_verify_exceptions.sql) and [original tests](tests/) illustrate the upstream controls. The [technical guide](docs/TECHNICAL_GUIDE.md) describes the separate local pipeline.
+To check the two published pages from aggregate data alone, run `python build_review.py --check`. This quick check needs no third-party packages. See the [technical guide](docs/TECHNICAL_GUIDE.md), [tests](tests/) and [refresh instructions](docs/REFRESH.md) for details.

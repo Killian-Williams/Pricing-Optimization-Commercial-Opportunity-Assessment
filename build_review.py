@@ -15,7 +15,7 @@ FIELDS = "scenario comparison_mode review_month strategy reviews returning measu
 
 def extract(run):
     meta = json.loads((run / "run.json").read_text())
-    if meta["baseline"] != "baseline_20261221T070302Z_a38a705e" or meta["draws"] != 1000:
+    if not meta["baseline"].startswith("baseline_") or meta["draws"] != 1000 or meta["seed"] != 22632:
         raise ValueError("Review study design and templates before switching baselines")
     result = {}
     for name in ("strategy_comparison.csv", "sensitivity_analysis.csv"):

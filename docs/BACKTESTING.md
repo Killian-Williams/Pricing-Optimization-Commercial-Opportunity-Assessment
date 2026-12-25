@@ -1,6 +1,6 @@
 # Step 9.12 | Retrospective backtest
 
-Run .\.venv\Scripts\python.exe run_performance.py from Pricing Analysis. The program reads DuckDB in read-only mode. It checks both input manifests and replays the baseline on a temporary working set. A dated output folder appears under outputs/backtesting/performance after all checks pass.
+Follow the [reproduction guide](REPRODUCE.md) to create a fresh baseline. To repeat only the performance stage, pass the matching local outcome folder to `python run_performance.py`. The program reads DuckDB in read-only mode. It checks both input manifests and replays the baseline on a temporary working set. A dated output folder appears under outputs/backtesting/performance after all checks pass.
 
 ## Read the results
 
@@ -24,4 +24,4 @@ random_trials.csv retains each of 1,000 paired draws per mode and period. For Al
 
 sensitivity_analysis.csv contains the baseline and ten one-at-a-time alternatives for both modes and all months. Vary the lookback (28/56/84), invoice minimum (5/10/20), customer minimum (3/5/10), capacity (5/10/20) or recent window (7/14/28). Freeze product membership and bands. Each trial recomputes support, repricing and eligible accounts from transaction history and reapplies the ranking and next-month assessment. Each peer must be another identified customer in the same country, product and band on a prior calendar day. Only the peer summaries for identical windows are reused. Compare capture rates as well as pounds because opportunity changes across scenarios.
 
-This experiment is tied to the verified Step 9.12.7 run and workbook. It is retrospective, with five cycles and limited positive outcomes. Step 9.12.12 is the written interpretation.
+Each run verifies its own frozen selection and follow-up files. It is retrospective, with five cycles and limited positive outcomes. Step 9.12.12 is the written interpretation.

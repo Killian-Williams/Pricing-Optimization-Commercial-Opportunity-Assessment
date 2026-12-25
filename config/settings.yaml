@@ -1,0 +1,18 @@
+benchmark:
+  lookback_days: 56
+  recent_days: 14
+  minimum_invoices: 10
+  minimum_customers: 3
+
+product_selection:
+  target_products: 20
+  selection_cutoff: "2011-05-31"
+
+validation:
+  first_review_month: "2011-06"
+  last_review_month: "2011-10"
+  monthly_review_capacity: 10
+  random_seed: 22632
+
+market:
+  primary_country: "United Kingdom"

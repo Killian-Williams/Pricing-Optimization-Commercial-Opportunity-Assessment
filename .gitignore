@@ -18,3 +18,19 @@ work/
 *.session.sql
 *.log
 .ipynb_checkpoints/
+
+# Local transaction extracts and archives
+*.csv
+!config/ProductBands.csv
+!config/selected_products.csv
+!evidence/strategy_comparison.csv
+!evidence/sensitivity_analysis.csv
+*.zip
+*.parquet
+*.xls
+*.xlsm
+*.db
+*.wal
+*.tmp
+.env
+.env.*
