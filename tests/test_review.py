@@ -19,11 +19,14 @@ class ReviewTests(unittest.TestCase):
     def test_figures(self):
         pages = render(self.files)
         figures = [key for key in pages if key.endswith(".svg")]
-        self.assertEqual(len(figures), 3)
+        self.assertEqual(len(figures), 5)
         for key in figures:
             self.assertIn(key, pages["README.md"])
             self.assertEqual(ElementTree.fromstring(pages[key]).tag, "{http://www.w3.org/2000/svg}svg")
         self.assertIn("£341.31", pages["docs/figures/strategies.svg"])
+        self.assertIn("£5,616.60", pages["docs/figures/price-mix.svg"])
+        self.assertIn("£5,305.80", pages["docs/figures/order-revenue.svg"])
+        self.assertIn("£12,090.90", pages["README.md"])
         pilot = pages["docs/figures/hand-warmer.svg"]
         self.assertIn("251 of 267", pilot)
         self.assertIn("0 of 11", pilot)

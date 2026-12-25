@@ -30,7 +30,7 @@ Source credit goes to Daqing Chen (2012), [Online Retail II](https://doi.org/10.
 | Select accounts | review_queue.py, SQL 05 and 09, run_backtesting.py, freeze_selections.py | 3,100 eligible account-months and 85,240 selection rows including random draws. Replay verifies the selection snapshot before follow-up |
 | Measure outcomes | generate_november.py, evaluate_customers.py | July–November follow-up linked to the frozen selections |
 | Compare strategies | run_performance.py, src/sensitivity.py, src/performance.py, SQL 10 | 48 strategy rows, 12,000 random trial summaries and 528 sensitivity rows |
-| Verify publication | build_review.py and reproduce.py | The product summary, two aggregate CSV extracts, two Markdown pages and three charts must match the checkout |
+| Verify publication | build_review.py and reproduce.py | The product summary, two aggregate CSV extracts, two Markdown pages and five charts must match the checkout |
 
 Open the newest `outputs/backtesting/performance/run_*/Backtesting_report.pdf` for the charts. Full reports have different timestamps, snapshot IDs and file hashes on each run. The comparison excludes run metadata. A mismatch stops the build and leaves the published evidence unchanged. See [report maintenance](REFRESH.md) for deliberate updates.
 

@@ -4,6 +4,18 @@
 
 This project uses [Online Retail II](https://doi.org/10.24432/C5CG6D) transactions to investigate that question for the **Red Retrospot Hand Warmer (SKU 22632)**. It compares unit prices across similar UK orders to help a pricing analyst decide which discounts warrant review. The analysis measures historical price differences. Estimating how buyers would respond to a price change requires a separate demand study.
 
+## Unit price, purchase quantity and revenue
+
+From September 2010 through May 2011, UK buyers ordered **6,119 hand warmers** across **418 purchases**, generating **£12,090.90** in sales. Revenue is the sum of each purchase’s unit price multiplied by its quantity. It excludes other products on the invoice.
+
+![At £1.85, 28 purchases accounted for 49.6% of units and £5,616.60 in revenue.](docs/figures/price-mix.svg)
+
+Orders averaged **108.4 units at £1.85** and **7.9 units at £2.10**. Large buyers may have qualified for volume discounts. These observations cannot tell us whether offering the lower price to smaller buyers would increase their orders.
+
+![Orders of 49 or more units generated the most revenue at £5,305.80, with a median unit price of £1.85.](docs/figures/order-revenue.svg)
+
+Just **9 orders of 49 units or more** generated **£5,305.80 (43.9% of revenue)**. All of them sold at £1.85. Before changing the bulk price, review those terms with Sales and assess how a change could affect repeat orders.
+
 ## Findings and recommendation
 
 **Review comparable orders of 1–24 units first.** Both quantity bands in this range had a median unit price of £2.10. For an order below its peer benchmark, check the volume agreement, promotion and invoice terms before recommending a correction.

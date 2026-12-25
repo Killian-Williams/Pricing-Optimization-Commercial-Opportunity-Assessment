@@ -125,6 +125,26 @@ def render(files):
     prices = [D(bands[key]["median_gbp"]) for key in BANDS]
     require(all(counts[:2]) and not any(counts[2:]) and prices[0] == prices[1] > prices[3],
             "Revisit the hand warmer recommendation")
+    by_price = product["by_price"]
+    require(tuple(by_price) == ("1.85", "2.10") and
+            all(D(price) * row["units"] == D(row["revenue_gbp"]) for price, row in by_price.items()),
+            "Check pilot price points")
+    for metric in ("purchases", "units", "revenue_gbp"):
+        require(sum(D(r[metric]) for r in bands.values()) ==
+                sum(D(r[metric]) for r in by_price.values()), f"Pilot totals differ for {metric}")
+    low, high = by_price.values()
+    units = low["units"] + high["units"]
+    revenue = sum(D(r["revenue_gbp"]) for r in bands.values())
+    largest = bands["49+"]
+    require(D(largest["revenue_gbp"]) == max(D(r["revenue_gbp"]) for r in bands.values())
+            and D(largest["revenue_gbp"]) == largest["units"] * prices[3],
+            "Recheck the bulk order interpretation")
+    values.update(units=f"{units:,}", revenue=money(revenue), low_orders=low["purchases"],
+                  low_volume=f"{low['units']/units:.1%}", low_sales=money(D(low["revenue_gbp"])),
+                  low_mean=f"{low['units']/low['purchases']:.1f}",
+                  high_mean=f"{high['units']/high['purchases']:.1f}",
+                  large_orders=largest["purchases"], large_sales=money(D(largest["revenue_gbp"])),
+                  large_share=f"{D(largest['revenue_gbp'])/revenue:.1%}")
     values.update(pilot_total=sum(sizes), pilot_supported=sum(counts),
                   pilot_share=f"{sum(counts)/sum(sizes):.1%}", bulk_total=sum(sizes[2:]),
                   regular_price=money(prices[0]), bulk_price=money(prices[3]))

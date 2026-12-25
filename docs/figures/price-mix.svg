@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="370" viewBox="0 0 1000 370" role="img" aria-labelledby="title desc">
+<title id="title">How did sales differ by unit price?</title>
+<desc id="desc">Red Retrospot Hand Warmer  ·  Each bar shows the split between the two recorded prices.. At £1.85, 6.7% of purchases accounted for 49.6% of units and 46.5% of revenue.</desc>
+<rect width="100%" height="100%" fill="#f6f9fc" rx="14"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="42" text-anchor="start" font-size="28" font-weight="700" fill="#102f46">How did sales differ by unit price?</text>
+<text x="32" y="73" text-anchor="start" font-size="19" font-weight="400" fill="#455f73">Red Retrospot Hand Warmer  ·  Each bar shows the split between the two recorded prices.</text>
+<text x="32" y="118" text-anchor="start" font-size="16" font-weight="700" fill="#455f73">Measure</text>
+<text x="260" y="118" text-anchor="start" font-size="16" font-weight="700" fill="#455f73">Share of total</text>
+<text x="810" y="118" text-anchor="end" font-size="16" font-weight="700" fill="#00776b">£1.85</text>
+<text x="966" y="118" text-anchor="end" font-size="16" font-weight="700" fill="#3266aa">£2.10</text>
+<text x="32" y="164" text-anchor="start" font-size="20" font-weight="600" fill="#102f46">Purchases</text>
+<rect x="260" y="146" width="414.00" height="22" rx="3" fill="#3266aa"/>
+<rect x="260" y="146" width="27.73" height="22" rx="3" fill="#00776b"/>
+<text x="810" y="164" text-anchor="end" font-size="21" font-weight="700" fill="#00776b">28</text>
+<text x="966" y="164" text-anchor="end" font-size="20" font-weight="600" fill="#3266aa">390</text>
+<text x="480.86602870813397" y="163" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">93.3%</text>
+<text x="32" y="224" text-anchor="start" font-size="20" font-weight="600" fill="#102f46">Units sold</text>
+<rect x="260" y="206" width="414.00" height="22" rx="3" fill="#3266aa"/>
+<rect x="260" y="206" width="205.41" height="22" rx="3" fill="#00776b"/>
+<text x="810" y="224" text-anchor="end" font-size="21" font-weight="700" fill="#00776b">3,036</text>
+<text x="966" y="224" text-anchor="end" font-size="20" font-weight="600" fill="#3266aa">3,083</text>
+<text x="362.7050171596666" y="223" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">49.6%</text>
+<text x="569.7050171596666" y="223" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">50.4%</text>
+<text x="32" y="284" text-anchor="start" font-size="20" font-weight="600" fill="#102f46">Revenue</text>
+<rect x="260" y="266" width="414.00" height="22" rx="3" fill="#3266aa"/>
+<rect x="260" y="266" width="192.32" height="22" rx="3" fill="#00776b"/>
+<text x="810" y="284" text-anchor="end" font-size="21" font-weight="700" fill="#00776b">£5,616.60</text>
+<text x="966" y="284" text-anchor="end" font-size="20" font-weight="600" fill="#3266aa">£6,474.30</text>
+<text x="356.15795350222066" y="283" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">46.5%</text>
+<text x="563.1579535022207" y="283" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">53.5%</text>
+<text x="32" y="348" text-anchor="start" font-size="17" font-weight="400" fill="#455f73">At £1.85, 6.7% of purchases accounted for 49.6% of units and 46.5% of revenue.</text>
+</g>
+</svg>

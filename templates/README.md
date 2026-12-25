@@ -4,6 +4,18 @@
 
 This project uses [Online Retail II](https://doi.org/10.24432/C5CG6D) transactions to investigate that question for the **Red Retrospot Hand Warmer (SKU 22632)**. It compares unit prices across similar UK orders to help a pricing analyst decide which discounts warrant review. The analysis measures historical price differences. Estimating how buyers would respond to a price change requires a separate demand study.
 
+## Unit price, purchase quantity and revenue
+
+From September 2010 through May 2011, UK buyers ordered **$units hand warmers** across **$pilot_total purchases**, generating **$revenue** in sales. Revenue is the sum of each purchase’s unit price multiplied by its quantity. It excludes other products on the invoice.
+
+![At $bulk_price, $low_orders purchases accounted for $low_volume of units and $low_sales in revenue.](docs/figures/price-mix.svg)
+
+Orders averaged **$low_mean units at $bulk_price** and **$high_mean units at $regular_price**. Large buyers may have qualified for volume discounts. These observations cannot tell us whether offering the lower price to smaller buyers would increase their orders.
+
+![Orders of 49 or more units generated the most revenue at $large_sales, with a median unit price of $bulk_price.](docs/figures/order-revenue.svg)
+
+Just **$large_orders orders of 49 units or more** generated **$large_sales ($large_share of revenue)**. All of them sold at $bulk_price. Before changing the bulk price, review those terms with Sales and assess how a change could affect repeat orders.
+
 ## Findings and recommendation
 
 **Review comparable orders of 1–24 units first.** Both quantity bands in this range had a median unit price of $regular_price. For an order below its peer benchmark, check the volume agreement, promotion and invoice terms before recommending a correction.

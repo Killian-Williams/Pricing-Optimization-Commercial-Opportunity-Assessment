@@ -5,22 +5,42 @@
     "1–11": {
       "purchases": 267,
       "supported": 251,
-      "median_gbp": "2.1"
+      "median_gbp": "2.1",
+      "units": 931,
+      "revenue_gbp": "1931.10"
     },
     "12–24": {
       "purchases": 131,
       "supported": 117,
-      "median_gbp": "2.1"
+      "median_gbp": "2.1",
+      "units": 1860,
+      "revenue_gbp": "3900.00"
     },
     "25–48": {
       "purchases": 11,
       "supported": 0,
-      "median_gbp": "2.1"
+      "median_gbp": "2.1",
+      "units": 460,
+      "revenue_gbp": "954.00"
     },
     "49+": {
       "purchases": 9,
       "supported": 0,
-      "median_gbp": "1.85"
+      "median_gbp": "1.85",
+      "units": 2868,
+      "revenue_gbp": "5305.80"
+    }
+  },
+  "by_price": {
+    "1.85": {
+      "purchases": 28,
+      "units": 3036,
+      "revenue_gbp": "5616.60"
+    },
+    "2.10": {
+      "purchases": 390,
+      "units": 3083,
+      "revenue_gbp": "6474.30"
     }
   }
 }

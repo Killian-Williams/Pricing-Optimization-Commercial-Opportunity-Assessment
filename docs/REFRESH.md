@@ -17,9 +17,9 @@ The check compares generated text with the committed pages. Review commercial as
 
 ## Refresh the hand warmer pilot and figures
 
-Run `python product_case.py` after rebuilding the calibration tables. It reads only the four rows for SKU 22632 in `outputs/segmentation/band_validation_v3.csv`. Compare its output with [the pilot summary](../evidence/hand_warmer.json). Review changes in coverage, unit prices or scope before replacing that file. The full pipeline checks this summary separately because the backtest excludes the pilot. Importing a performance run leaves it untouched.
+Run `python product_case.py` after rebuilding the calibration tables. It reads the four coverage rows for SKU 22632 from `outputs/segmentation/band_validation_v3.csv` and aggregates units and sales from the local `band_peer_detail_v3.csv` for the same purchases. The price and quantity summaries must reconcile. Keep the detail file private. Compare its output with [the pilot summary](../evidence/hand_warmer.json). Review changes in coverage, unit prices or scope before replacing that file. The full pipeline checks this summary separately because the backtest excludes the pilot. Importing a performance run leaves it untouched.
 
-The chart generator in `review_figures.py` reads aggregate values through `build_review.py`. The same build and check commands cover the three SVGs in `docs/figures/`. Commit them alongside the updated pages.
+The chart generator in `review_figures.py` reads aggregate values through `build_review.py`. The same build and check commands cover the five SVGs in `docs/figures/`. Commit them alongside the updated pages.
 
 ## Import a verified export
 
