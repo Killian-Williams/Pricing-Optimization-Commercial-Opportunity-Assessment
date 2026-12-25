@@ -1,0 +1,10 @@
+{
+  "baseline": "baseline_20261221T070302Z_a38a705e",
+  "created_utc": "2026-12-21T08:06:14.648644+00:00",
+  "draws": 1000,
+  "seed": 22632,
+  "original_report_sha256": {
+    "strategy_comparison.csv": "f6ba529e6d17ad93d4ca3192733ebbf07aecd2a5bb4e414601a0e4157a2e9dbe",
+    "sensitivity_analysis.csv": "a7fef97cffdc583768f789aa513d3fde8b553d810511471181a0c80899448b71"
+  }
+}

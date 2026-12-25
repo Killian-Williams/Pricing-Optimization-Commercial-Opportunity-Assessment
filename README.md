@@ -1,13 +1,33 @@
-# Online Retail II Pricing Analysis
+# Which retail accounts deserve a pricing review?
 
-Developed a reproducible pricing analytics framework using over one million retail transaction records to identify customer-level pricing discrepancies, prioritize commercial reviews and evaluate alternative account selection strategies. Conducted five historical backtesting cycles, 1,000 random simulations per cycle and sensitivity testing across eleven scenarios. The proposed methodology captured 85% of measurable subsequent pricing discrepancies using 35 account reviews, matching a discount-based strategy that used 50 reviews under the fixed-capacity comparison.
+**Online Retail II · UK wholesale pricing · SQL, DuckDB and Python**
 
-# Objective
-Identify recurring pricing inconsistencies across comparable customer transactions, quantify their potential financial significance, and recommend commercially defensible pricing interventions while minimizing customer retention and sales volume risks.
+A sales manager has time to investigate only a few accounts each month. Should the team start with the biggest customers, the deepest discounts, or purchases below a comparable peer price?
 
-Business Questions
-- Are customers paying inconsistent prices for comparable purchases?
-- How financially significant are these differences?
-- Which customers should management investigate first?
-- How reliable is our pricing review methodology?
-- What should management implement, and what financial benefit could it produce?
+**Recommendation — test five reviews per month before changing prices.** Across five historical cycles, that smaller queue identified £599.65 of the £727.77 measurable next-month gap (82.4%). Expanding to ten available slots added £19.22 across 10 additional reviews. The commercial case depends on how much survives contract checks, review costs and customer response.
+
+[Read the commercial assessment and pilot plan](docs/COMMERCIAL_REVIEW.md) · [Inspect the aggregate results](evidence/) · [Review the backtest design](docs/BACKTESTING.md)
+
+## What the baseline showed
+
+| Selection rule | Reviews used | Next-month gap identified |
+|---|---:|---:|
+| Pricing exceptions | 35 | £618.87 |
+| Largest discounts, full capacity | 50 | £618.87 |
+| Largest discounts, equal workload | 35 | £618.87 |
+
+Pricing identified **85.0%** of the measurable gap with **30% fewer reviews** than a filled queue. Discount ranking tied at equal workload. The strongest reason to pilot the pricing rule is that it gives account managers a specific peer comparison to investigate. The study measured discrepancies only. It cannot establish how much additional profit a price change would produce.
+
+## How the analysis worked
+
+1. Reconcile overlapping annual sheets across more than one million transaction rows. Screen 20 products using history before June 2011 and separate purchases by quantity band.
+2. Compare each purchase with other UK customers buying the same product in the same band over the prior 56 days. Require ten invoices and three peer customers. Set aside possible market repricing.
+3. Select accounts using information available in June through October 2011. Evaluate the following month, compare four selection rules and run 1,000 random draws per cycle plus eleven sensitivity scenarios.
+
+Only 19 of 35 pricing reviews had measurable follow-up. September and October selections accounted for 85.1% of the identified pounds. This concentration makes a yearly projection unreliable.
+
+## Reproduce or revise the report
+
+Run `python build_review.py --check` with Python 3.10+ to verify both pages from the included summaries. No third-party packages are needed. Edit the [templates](templates/) and run `python build_review.py` to regenerate them. [Refresh instructions](docs/REFRESH.md) cover the original local run and the limits of the public copy.
+
+The [verification SQL](sql/08_verify_exceptions.sql) and [original tests](tests/) illustrate the upstream controls. The [technical guide](docs/TECHNICAL_GUIDE.md) describes the separate local pipeline.

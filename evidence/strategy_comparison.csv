@@ -1,0 +1,14 @@
+scenario,comparison_mode,review_month,strategy,reviews,returning,measurable,persistence_denominator,persistent,captured_gbp,opportunity_gbp
+Baseline,fixed_capacity,2011-06,pricing,7,5,4,4,2,29.2,48.2
+Baseline,fixed_capacity,2011-07,pricing,6,3,2,2,2,34.6,41.0
+Baseline,fixed_capacity,2011-08,pricing,5,4,4,4,3,28.5,60.9
+Baseline,fixed_capacity,2011-09,pricing,8,5,5,5,4,192.13,224.03
+Baseline,fixed_capacity,2011-10,pricing,9,6,4,4,2,334.44,353.64
+Baseline,fixed_capacity,All,pricing,35,23,19,19,13,618.87,727.77
+Baseline,fixed_capacity,All,discount,50,29,25,19,13,618.87,727.77
+Baseline,fixed_capacity,All,revenue,50,40,39,10,6,566.75,727.77
+Baseline,fixed_capacity,All,random,50.0,17.014,16.8,0.293,0.205,10.79387,727.77
+Baseline,matched_volume,All,pricing,35,23,19,19,13,618.87,727.77
+Baseline,matched_volume,All,discount,35,22,18,18,13,618.87,727.77
+Baseline,matched_volume,All,revenue,35,28,27,9,5,550.75,727.77
+Baseline,matched_volume,All,random,35.0,11.806,11.654,0.209,0.143,9.033719999999999,727.77

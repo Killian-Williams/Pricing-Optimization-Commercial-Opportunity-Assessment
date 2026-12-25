@@ -1,6 +1,6 @@
 # Pricing Analysis
 
-Step 9.12.11 is complete. Next is Step 9.12.12, written interpretation.
+[Step 9.12.12](COMMERCIAL_REVIEW.md) interprets the results. The commands below require the original local analysis environment. For the public report, follow the [refresh guide](REFRESH.md).
 To repeat the retrospective analysis for the verified Step 9.12.7 outcomes, run
 
 ```powershell
