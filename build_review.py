@@ -8,7 +8,7 @@ from decimal import Decimal as D
 from pathlib import Path
 from string import Template
 
-from product_case import SUMMARY
+from product_case import BANDS, SKU, SUMMARY
 from review_figures import charts
 
 ROOT = Path(__file__).resolve().parent
@@ -115,16 +115,19 @@ def render(files):
                   quarter=money(small[5]/small[0]/4), comparison="\n".join(comparison),
                   monthly="\n".join(monthly), scenarios="\n".join(scenarios))
     product = json.loads(SUMMARY.read_text(encoding="utf8"))
-    bulk, regular = (product["bands"][k] for k in ("100+", "1-99"))
-    require(product["sku"] == "85099B" and product["period"] == "2011-06 to 2011-10"
-            and bulk["below"] > regular["below"] and product["accounts_below"] >= 5,
-            "Review the product example before publication")
-    values.update(small_discount=money(alt[5]), buyers=product["accounts_below"],
-                  product_gap=money(D(product["gap_gbp"])), bulk_flags=bulk["below"],
-                  purchases=bulk["purchases"] + regular["purchases"],
-                  flagged=bulk["below"] + regular["below"],
-                  bulk_rate=f"{bulk['below']/bulk['purchases']:.1%}",
-                  regular_rate=f"{regular['below']/regular['purchases']:.1%}")
+    bands = product["bands"]
+    require(product["sku"] == SKU and product["cutoff"] == "2011-05-31"
+            and tuple(bands) == BANDS
+            and all(0 <= r["supported"] <= r["purchases"] and r["purchases"] > 0
+                    for r in bands.values()), "Review the pilot coverage")
+    counts = [bands[key]["supported"] for key in BANDS]
+    sizes = [bands[key]["purchases"] for key in BANDS]
+    prices = [D(bands[key]["median_gbp"]) for key in BANDS]
+    require(all(counts[:2]) and not any(counts[2:]) and prices[0] == prices[1] > prices[3],
+            "Revisit the hand warmer recommendation")
+    values.update(pilot_total=sum(sizes), pilot_supported=sum(counts),
+                  pilot_share=f"{sum(counts)/sum(sizes):.1%}", bulk_total=sum(sizes[2:]),
+                  regular_price=money(prices[0]), bulk_price=money(prices[3]))
     pages = {path: Template((ROOT / "templates" / Path(path).name).read_text(encoding="utf-8"))
             .substitute(values) for path in ("README.md", "docs/COMMERCIAL_REVIEW.md")}
     return {**pages, **charts(s, b, product)}

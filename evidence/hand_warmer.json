@@ -1,0 +1,26 @@
+{
+  "sku": "22632",
+  "cutoff": "2011-05-31",
+  "bands": {
+    "1–11": {
+      "purchases": 267,
+      "supported": 251,
+      "median_gbp": "2.1"
+    },
+    "12–24": {
+      "purchases": 131,
+      "supported": 117,
+      "median_gbp": "2.1"
+    },
+    "25–48": {
+      "purchases": 11,
+      "supported": 0,
+      "median_gbp": "2.1"
+    },
+    "49+": {
+      "purchases": 9,
+      "supported": 0,
+      "median_gbp": "1.85"
+    }
+  }
+}

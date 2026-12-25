@@ -1,48 +1,81 @@
 # Pricing Analysis
-How should an online retail company price a product to increase revenue while maintaining customer demand?
 
-This project uses the Online Retail II dataset and provides a pricing analysis strategy of a product based on key trends such as the relationship between unit price, purchase quantity, and revenue. Through customer purchasing analysis, quantity-based segmentation, and regression modeling, the project evaluates potential pricing strategies and develops actionable recommendations for retail pricing decisions.
+**How should an online retail company price a product to increase revenue while maintaining customer demand?**
 
-# Which wholesale accounts should Sales review first?
+This project uses [Online Retail II](https://doi.org/10.24432/C5CG6D) transactions to investigate that question for the **Red Retrospot Hand Warmer (SKU 22632)**. It compares unit prices across similar UK orders to help a pricing analyst decide which discounts warrant review. The analysis measures historical price differences. Estimating how buyers would respond to a price change requires a separate demand study.
 
-A sales manager has time to investigate five accounts a month. The largest customers bring in the most revenue, but their discounts may be part of a negotiated volume deal. How can Sales spot pricing errors without putting those relationships at risk?
+## Findings and recommendation
 
-**Start with recurring price differences on comparable orders.** In five historical review cycles, this approach identified **£599.65 of £727.77** in measurable next-month price gaps (82.4%). At the same workload, it found **£50.60 more** than ranking by the largest discount.
+**Review comparable orders of 1–24 units first.** Both quantity bands in this range had a median unit price of £2.10. For an order below its peer benchmark, check the volume agreement, promotion and invoice terms before recommending a correction.
 
-![Four ranking strategies at five reviews per month. Pricing exceptions identified £599.65 and largest discounts identified £549.05.](docs/figures/strategies.svg)
+![Hand warmer benchmark coverage by order size. 368 of 418 purchases had enough peer history. Neither band above 24 units had a supported comparison.](docs/figures/hand-warmer.svg)
 
-A price gap measures how far a purchase fell below the median price paid by comparable buyers, multiplied by units sold. Some differences may be intentional. The backtest measures what Sales could investigate. It cannot tell us how much profit a price change would earn.
+The pilot covered 368 of 418 purchases (88.0%) through May 2011. Orders of 49 or more units had a lower median price of £1.85, but none of the 20 purchases above 24 units met the evidence threshold. Keep those orders under manual review. A lower bulk price alone cannot establish underpricing.
 
-## A product decision for the Red Retrospot Jumbo Bag
+## Methodology
 
-Suppose a buyer orders 120 bags. A lower unit price than a ten-bag order might be exactly what the volume agreement promises. For this product, the analysis compares that order with **orders of at least 100 bags from other UK buyers** in the previous 56 days. It requires ten invoices from at least three other buyers and sets aside signs of a broader price change.
+1. **Reconcile transactions.** DuckDB checks overlapping worksheets, excludes cancellations and invalid sales, and combines lines for each invoice and product.
+2. **Compare like orders.** For each purchase, calculate the median unit price paid by other UK customers for the same product and quantity band over the previous 56 days. Exclude the purchase date and the buyer.
+3. **Check the evidence.** Require at least ten peer invoices and three other customers. Leave the benchmark blank when support is insufficient. Flag a potential market price change when the recent 14-day median differs from the preceding 42-day median.
 
-![Bulk purchases fell below the peer price 13.8% of the time, versus 1.4% for smaller orders.](docs/figures/jumbo-bag.svg)
+[Hand warmer data](evidence/hand_warmer.json) · [Quantity bands](config/ProductBands.csv) · [Technical guide](docs/TECHNICAL_GUIDE.md)
 
-Of 678 purchases of **SKU 85099B**, 20 fell below the peer price. Those exceptions involved 8 accounts and totaled **£143.00**. Bulk orders accounted for 12 of those 20 exceptions. These figures describe the product during the review months. The strategy chart measures next-month results across all 20 products.
+## Separate validation across 20 other products
 
-**Sales should check the bulk pricing agreement first.** If the contract explains the discount, record it and close the case. If the agreed tier differs from the invoiced price, ask the account manager to verify the terms and correct the price list before the next order.
+The [account-selection backtest](docs/BACKTESTING.md) excluded SKU 22632. It tested how Sales could allocate limited review time across other products. Each selection from June through October 2011 was evaluated against the following month’s purchases.
 
-## Would more reviews be worth the time?
+With five reviews per month, pricing exceptions identified **£599.65 of £727.77** in measurable next-month gaps (82.4%). That was £50.60 more than the largest-discount strategy. At 35 reviews each, the two strategies tied at £618.87. These amounts describe historical gaps across the wider study and do not estimate revenue gains for the hand warmer.
 
-The five-review monthly limit retained **96.9%** of the gap found with a ten-review monthly limit. Raising the limit added 10 reviews across five months and uncovered just **£19.22** more, or **£1.92 per additional review**.
+<details>
+<summary>View strategy and workload comparisons</summary>
 
-![At a ten-review monthly limit, pricing used 35 slots and discount ranking used 50. Both identified £618.87.](docs/figures/workload.svg)
+![Four strategies compared at five reviews per month across 20 other products.](docs/figures/strategies.svg)
 
-At the higher limit, pricing and discount ranking each identified **£618.87**. Pricing used 35 slots and discount ranking used 50. When both received exactly 35 reviews, **they tied again**. The case for prioritizing pricing exceptions is strongest when time is tight.
+![Average gap per review at a ten-review monthly limit across 20 other products.](docs/figures/workload.svg)
 
-## How to test the recommendation
+Only 19 of 35 baseline pricing reviews had measurable follow-up. Read the [commercial assessment](docs/COMMERCIAL_REVIEW.md) for limitations and the proposed pilot.
 
-1. **Pricing** ranks accounts with repeated below-reference purchases first, then prioritizes larger pound gaps. Send Sales up to five cases each month with the product, volume band and benchmark.
-2. **Sales** checks contracts, rebates and promotions before contacting buyers. Track review time and how many cases reveal a genuine error.
-3. **Finance** compares approved changes with unchanged accounts. Expand only if incremental contribution covers review costs and reorder rates and unit sales stay within agreed limits.
+</details>
 
-Only 19 of the 35 baseline reviews had measurable follow-up. The final two cycles accounted for 85.1% of the identified pounds. The five-slot limit was one of eleven scenarios tested on the same history, so validate it on recent orders before committing resources.
+## Quick start
 
-[Commercial assessment and pilot plan](docs/COMMERCIAL_REVIEW.md) · [Backtest design](docs/BACKTESTING.md) · [Aggregate evidence](evidence/)
+Use Python 3.12 and Git. The following commands run in PowerShell.
 
-## Reproduce the analysis
+```powershell
+git clone https://github.com/Killian-Williams/Pricing-Optimization-Commercial-Opportunity-Assessment.git
+cd Pricing-Optimization-Commercial-Opportunity-Assessment
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe fetch_data.py
+.\.venv\Scripts\python.exe reproduce.py
+```
 
-The [SQL](sql/) and [Python](src/) pipeline reconciles more than one million [Online Retail II](https://doi.org/10.24432/C5CG6D) records in DuckDB. It selects accounts from June through October 2011 and evaluates each list against the following month. Customer records stay out of Git.
+The full build downloads the workbook locally and rebuilds the database and reports. See the [reproduction guide](docs/REPRODUCE.md) for macOS, Linux and existing workbooks. To verify the published pages and figures without downloading records, run `python build_review.py --check` from the repository root.
 
-[Run the full study](docs/REPRODUCE.md) or use `python build_review.py --check` to verify the published pages and charts from the included aggregates. [Refresh instructions](docs/REFRESH.md) explain how to revise the presentation.
+## Commands
+
+Use the project environment for commands that read the local database or run integration tests.
+
+| Command | Purpose |
+| --- | --- |
+| `python product_case.py` | Print aggregate hand warmer results after calibration |
+| `python build_review.py` | Rebuild the README, commercial review and figures from public aggregates |
+| `python build_review.py --check` | Detect outdated pages and charts |
+| `python -m unittest discover -s tests -v` | Test imports, backtesting, reporting and publication controls after a full build |
+| `python -m unittest -v test_pricing_engine` | Check workbook reconciliation and pricing rules |
+
+## Architecture
+
+| Location | Responsibility |
+| --- | --- |
+| [config](config/) | Product selection, quantity bands and benchmark thresholds |
+| [sql](sql/) | Transaction cleaning, peer comparisons and independent verification |
+| [src](src/) | Python pricing logic, account selection and simulation |
+| [evidence](evidence/) | Public aggregates for the pilot and the separate backtest |
+| [templates](templates/) | Editable source for generated Markdown reports |
+
+[Decision record](docs/decisions/001-pilot-scope.md) · [Report maintenance](docs/REFRESH.md) · [Tests](tests/)
+
+## Contributing
+
+Edit [the README template](templates/README.md) and regenerate the published files. Include the checks you ran and explain any changes to product scope or benchmark rules in your pull request. Keep workbooks, transaction extracts, customer identifiers and generated account lists out of Git.

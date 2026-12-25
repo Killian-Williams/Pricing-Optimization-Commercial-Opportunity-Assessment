@@ -51,18 +51,17 @@ def charts(scenarios, baseline, product):
          for name, r, color in zip(LABELS, small, COLORS)], total,
         f"Full bar = £{total:,.2f} in next-month gaps. Random selection shows the mean of 1,000 draws.")
     bands = product["bands"]
-    rates = []
-    for key, name, color in [("100+", "100+ bags", TEAL), ("1-99", "1–99 bags", BLUE)]:
-        n, below = bands[key]["purchases"], bands[key]["below"]
-        rate = below / n
-        if not 0 <= rate <= 0.15:
-            raise ValueError("Check the product chart scale")
-        rates.append((name, rate, f"{rate:.1%}", f"{below} of {n}", color))
+    coverage = []
+    for label, band in bands.items():
+        n, supported = band["purchases"], band["supported"]
+        rate = supported / n
+        coverage.append((label + " units", rate, f"{rate:.1%}", f"{supported} of {n}",
+                         TEAL if supported else GOLD))
     example = figure(
-        "How often did the bag sell below its peer price?",
-        "Red Retrospot Jumbo Bag  ·  UK purchases from June through October 2011",
-        ("Order size", "Below-reference rate", "Rate", "Purchases"),
-        rates, .15, "Scale runs from 0% to 15%. Each sale is compared only with prior purchases in its own size band.")
+        "Which hand warmer orders have a reliable comparison?",
+        "SKU 22632  ·  UK purchases through May 2011  ·  Each order is compared within its quantity band",
+        ("Order size", "Share with a peer benchmark", "Coverage", "Supported"),
+        coverage, 1, "Full bar = 100%. Zero coverage means too few comparable purchases to assess the price.")
     efficiency = figure(
         "What did each review slot identify?",
         "Up to ten reviews per month  ·  Includes selected accounts with no follow-up purchase",
@@ -71,4 +70,4 @@ def charts(scenarios, baseline, product):
          for name, r, color in zip(LABELS, fixed, COLORS)], 20,
         "Scale runs from £0 to £20. Pricing stops when eligible exceptions run out. Random results are averages.")
     return {f"docs/figures/{name}.svg": svg for name, svg in
-            [("strategies", strategy), ("jumbo-bag", example), ("workload", efficiency)]}
+            [("strategies", strategy), ("hand-warmer", example), ("workload", efficiency)]}

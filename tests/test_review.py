@@ -24,7 +24,11 @@ class ReviewTests(unittest.TestCase):
             self.assertIn(key, pages["README.md"])
             self.assertEqual(ElementTree.fromstring(pages[key]).tag, "{http://www.w3.org/2000/svg}svg")
         self.assertIn("£341.31", pages["docs/figures/strategies.svg"])
-        self.assertIn("12 of 87", pages["docs/figures/jumbo-bag.svg"])
+        pilot = pages["docs/figures/hand-warmer.svg"]
+        self.assertIn("251 of 267", pilot)
+        self.assertIn("0 of 11", pilot)
+        self.assertIn("0 of 9", pilot)
+        self.assertIn("368 of 418", pages["README.md"])
         self.assertIn("£17.68", pages["docs/figures/workload.svg"])
 
     def test_bad_monthly_total(self):
