@@ -1,8 +1,7 @@
 # Pricing Analysis
-This project uses the Online Retail II dataset and provides a pricing analysis strategy of a product based on key trends.
-
-Business Problem
 How should an online retail company price a product to increase revenue while maintaining customer demand?
+
+This project uses the Online Retail II dataset and provides a pricing analysis strategy of a product based on key trends such as the relationship between unit price, purchase quantity, and revenue. Through customer purchasing analysis, quantity-based segmentation, and regression modeling, the project evaluates potential pricing strategies and develops actionable recommendations for retail pricing decisions.
 
 # Which wholesale accounts should Sales review first?
 
